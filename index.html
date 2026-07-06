@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ancrage — Espace bien-être pour hommes au Canada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-dark:#081525;
+    --bg-dark-2:#112238;
+    --bg-light:#eaf2fb;
+    --bg-light-2:#d7e7f9;
+    --blue:#2f7dee;
+    --blue-soft:#6aa6f5;
+    --cyan:#12b7c4;
+    --cyan-deep:#0c6b74;
+    --text-light:#eef4fb;
+    --text-dim:#a9c0d9;
+    --text-dark:#0f2033;
+    --text-dark-dim:#4d6480;
+    --orange:#ff6a1a;
+    --orange-deep:#c8420a;
+    --orange-light:#ffb37a;
+    --radius:14px;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-dark);
+    color:var(--text-light);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:600;margin:0 0 .5em 0;letter-spacing:-0.01em;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  ::selection{background:var(--blue);color:var(--text-dark);}
+  :focus-visible{outline:2px solid var(--blue-soft);outline-offset:3px;}
+
+  /* Scroll Progress */
+  .scroll-progress{
+    position:fixed;top:0;left:0;height:3px;width:0%;z-index:300;
+    background:linear-gradient(90deg, var(--orange) 0%, #ffd166 50%, var(--blue) 100%);
+    transition:width .12s linear;
+  }
+
+  /* Reveal animation */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+  /* Kinetic blur for gallery */
+  .kinetic-blur{filter:blur(16px) saturate(0%);transform:scale(1.05);transition:filter 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);}
+  .kinetic-blur.in-view{filter:blur(0px) saturate(100%);transform:scale(1);}
+
+  /* Wrap */
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  .wrap-wide{max-width:1900px;}
+
+  /* Grad text */
+  .grad-text{
+    background:linear-gradient(100deg, #fff5e6 0%, #ffd166 50%, #fff 100%);
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:gradShift 6s ease-in-out infinite;
+  }
+  @keyframes gradShift{0%,100%{background-position:0% center;}50%{background-position:100% center;}}
+
+  /* NAV */
+  header.nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(200,66,10,0.88);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.15);
+  }
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:9px 24px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:8px;color:#fff;}
+  .logo-mark{flex-shrink:0;width:30px;height:26px;}
+  .logo-word{
+    font-family:'Fraunces',serif;font-optical-sizing:auto;font-style:italic;font-weight:600;font-size:1.2rem;letter-spacing:-0.02em;
+    background:linear-gradient(100deg,#fff 0%,#ffe1b0 50%,#fff 100%);background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:gradShift 7s ease-in-out infinite;
+  }
+  nav.links{
+    display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;list-style:none;
+    position:absolute;top:100%;left:0;right:0;
+    background:var(--orange-deep);
+    max-height:0;overflow:hidden;transition:max-height .35s ease;
+    border-bottom:1px solid rgba(255,255,255,0.15);
+  }
+  nav.links.open{max-height:320px;overflow-y:auto;}
+  nav.links > li{display:flex;}
+  nav.links > li > a{
+    text-decoration:none;color:rgba(255,255,255,0.9);font-size:.85rem;font-weight:600;
+    padding:8px 15px;display:block;border-radius:999px;white-space:nowrap;
+    background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);
+    transition:background .15s, color .15s;
+  }
+  nav.links > li > a:hover{background:#fff;color:var(--orange-deep);}
+  .nav-toggle{
+    display:flex;flex-direction:column;justify-content:center;gap:4px;
+    background:none;border:none;cursor:pointer;padding:4px;
+  }
+  .nav-toggle span{display:block;width:22px;height:2px;border-radius:2px;background:#fff;transition:transform .25s ease, opacity .2s ease;}
+  .nav-toggle.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+  @media (min-width:768px){
+    nav.links{position:static;left:auto;right:auto;width:auto;max-height:none;overflow:visible;border:none;background:transparent;justify-content:flex-end;}
+    .nav-toggle{display:none;}
+  }
+
+  /* HERO */
+  .hero{position:relative;min-height:100dvh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;}
+  .hero-canvas{position:absolute;inset:0;z-index:0;background:#000;}
+  .hero-content{position:relative;z-index:10;text-align:center;padding:96px 24px 80px;}
+  .hero .eyebrow{color:#fff5e6;}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;color:var(--blue-soft);font-weight:600;margin-bottom:18px;display:block;}
+  .hero h1{font-size:clamp(2.1rem,4.2vw,3.4rem);color:#fff;text-shadow:0 2px 20px rgba(0,0,0,0.5);line-height:1.15;margin-bottom:24px;}
+  .hero p.lede{color:rgba(255,255,255,0.88);font-size:1.08rem;max-width:55ch;margin:0 auto 32px;line-height:1.7;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 24px;border-radius:999px;text-decoration:none;
+    font-weight:600;font-size:.95rem;cursor:pointer;border:none;
+    transition:transform .15s ease, background .2s ease, box-shadow .2s ease;
+    font-family:'Inter',sans-serif;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--blue);color:#ffffff;box-shadow:0 4px 14px rgba(47,125,238,0.35);}
+  .btn-primary:hover{background:var(--blue-soft);box-shadow:0 6px 20px rgba(47,125,238,0.45);}
+  .btn-outline{background:transparent;color:var(--text-light);border:1px solid rgba(244,241,234,0.3);}
+  .btn-outline:hover{border-color:var(--text-light);background:rgba(255,255,255,0.05);}
+  .hero-wave{display:block;width:100%;height:auto;position:relative;z-index:1;min-height:45px;}
+
+  /* SECTION generic */
+  section{padding:88px 0;}
+  .section-light{background:var(--bg-light);color:var(--text-dark);}
+  .section-light h2, .section-light h3{color:var(--text-dark);}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head .eyebrow{color:var(--blue);}
+  .section-light .eyebrow{color:#1c5fc9;}
+  .section-head p{color:var(--text-dim);}
+  .section-light .section-head p{color:var(--text-dark-dim);}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.3rem);}
+
+  /* GALLERY */
+  .gallery-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+  .gallery-grid figure{margin:0;overflow:hidden;border-radius:10px;aspect-ratio:1/1;cursor:pointer;position:relative;background:var(--bg-light-2);}
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .gallery-grid figure:hover img{transform:scale(1.08);}
+  .gallery-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;font-size:.7rem;color:#fff;background:linear-gradient(to top, rgba(0,0,0,.55), transparent);opacity:0;transition:opacity .25s;}
+  .gallery-grid figure:hover figcaption{opacity:1;}
+  .lightbox{position:fixed;inset:0;background:rgba(10,14,12,0.92);z-index:200;display:none;align-items:center;justify-content:center;padding:32px;}
+  .lightbox.open{display:flex;}
+  .lightbox img{max-height:82vh;border-radius:8px;max-width:100%;}
+  .lightbox-close{position:absolute;top:24px;right:28px;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;line-height:1;}
+  .lightbox-caption{position:absolute;bottom:28px;left:0;right:0;text-align:center;color:#eee;font-size:.9rem;}
+  @media (max-width:900px){.gallery-grid{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:560px){.gallery-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* CHAT */
+  .chat-layout{display:grid;grid-template-columns:1fr 320px;gap:32px;}
+  @media (max-width:860px){.chat-layout{grid-template-columns:1fr;}}
+  .chat-box{
+    background:var(--bg-dark-2);border:1px solid rgba(244,241,234,0.08);
+    border-radius:var(--radius);display:flex;flex-direction:column;height:480px;overflow:hidden;
+  }
+  .chat-head{
+    padding:16px 20px;border-bottom:1px solid rgba(244,241,234,0.08);
+    display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--text-dim);
+  }
+  .chat-head .live-dot{width:8px;height:8px;border-radius:50%;background:#37c6e0;box-shadow:0 0 0 3px rgba(55,198,224,0.28);animation:pulseDot 2s ease-in-out infinite;}
+  @keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(55,198,224,0.4);}50%{box-shadow:0 0 0 8px rgba(55,198,224,0);}}
+  .chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;}
+  .msg{max-width:78%;padding:11px 15px;border-radius:14px;font-size:.92rem;line-height:1.5;word-wrap:break-word;}
+  .msg.me{align-self:flex-end;background:var(--blue);color:#ffffff;border-bottom-right-radius:4px;}
+  .msg.other{align-self:flex-start;background:#2a3a33;color:var(--text-light);border-bottom-left-radius:4px;}
+  .msg.system{align-self:center;color:var(--text-dim);font-size:.78rem;font-style:italic;background:none;}
+  .chat-input-row{display:flex;gap:10px;padding:14px;border-top:1px solid rgba(244,241,234,0.08);}
+  .chat-input-row input{
+    flex:1;background:#081525;border:1px solid rgba(244,241,234,0.12);
+    border-radius:999px;padding:11px 16px;color:var(--text-light);font-family:'Inter',sans-serif;font-size:.92rem;outline:none;transition:border-color .2s;
+  }
+  .chat-input-row input:focus{border-color:var(--cyan);}
+  .chat-input-row button{
+    background:var(--cyan);color:#ffffff;border:none;border-radius:999px;
+    padding:0 20px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;font-size:.92rem;transition:filter .2s;
+  }
+  .chat-input-row button:hover{filter:brightness(1.1);}
+  .chat-side{display:flex;flex-direction:column;gap:16px;}
+  .chat-card{
+    background:var(--bg-dark-2);border:1px solid rgba(244,241,234,0.08);
+    border-radius:var(--radius);padding:20px;font-size:.88rem;color:var(--text-dim);
+  }
+  .chat-card h4{color:var(--text-light);font-size:.95rem;margin-bottom:8px;}
+  .chat-card.urgent{border-color:rgba(201,138,62,0.5);background:rgba(201,138,62,0.08);}
+  .chat-card.urgent h4{color:var(--blue-soft);}
+  .chat-card.urgent ul{margin:8px 0 0;padding-left:18px;}
+  .chat-card.urgent li{margin-bottom:6px;}
+  .pill-select{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .pill{
+    background:#081525;border:1px solid rgba(244,241,234,0.15);color:var(--text-dim);
+    border-radius:999px;padding:7px 13px;font-size:.78rem;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;
+  }
+  .pill.active{background:var(--cyan);color:#ffffff;border-color:var(--cyan);}
+  .pill:hover:not(.active){color:#fff;border-color:rgba(244,241,234,0.3);}
+
+  /* NEWS */
+  .news-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;max-width:none;}
+  .news-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .news-meta span{font-size:.8rem;color:var(--text-dark-dim);}
+  .news-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-auto-rows:260px;gap:18px;}
+  .news-grid > a:first-child{grid-row:span 2;}
+  .news-grid > a:first-child h4{font-size:1.35rem;}
+  .news-card{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--bg-light-2);text-decoration:none;color:#fff;display:block;transition:transform .35s ease, box-shadow .35s ease;}
+  .news-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(15,32,51,0.18);}
+  .news-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .news-card:hover img{transform:scale(1.06);}
+  .news-card::before{content:'';position:absolute;inset:0;background:linear-gradient(to top, rgba(10,15,25,0.88) 0%, rgba(10,15,25,0.15) 55%, transparent 80%);z-index:1;}
+  .news-card-body{position:absolute;left:0;right:0;bottom:0;padding:18px;z-index:2;}
+  .news-tag{display:inline-block;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:var(--orange);color:#fff;padding:3px 10px;border-radius:999px;margin-bottom:8px;}
+  .news-card h4{color:#fff;font-size:1.02rem;margin:0 0 4px 0;line-height:1.3;}
+  .news-card .news-sub{font-size:.76rem;color:rgba(255,255,255,0.75);}
+  .news-skeleton{
+    background:linear-gradient(100deg, var(--bg-light-2) 30%, #eef4fb 50%, var(--bg-light-2) 70%);
+    background-size:200% 100%;animation:skeletonShine 1.4s infinite;
+  }
+  @keyframes skeletonShine{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+  @media (max-width:900px){
+    .news-grid{grid-template-columns:1fr 1fr;grid-auto-rows:220px;}
+    .news-grid > a:first-child{grid-column:span 2;grid-row:span 1;height:280px;}
+  }
+  @media (max-width:600px){
+    .news-grid{grid-template-columns:1fr;grid-auto-rows:220px;}
+    .news-grid > a:first-child{grid-column:span 1;}
+  }
+
+  /* BOOKS */
+  .book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;}
+  .book-card{
+    background:#fff;border-radius:var(--radius);padding:22px;
+    border:1px solid rgba(32,36,31,0.08);
+    display:flex;flex-direction:column;gap:10px;
+    transition:box-shadow .2s, transform .2s;cursor:default;
+  }
+  .book-card:hover{box-shadow:0 12px 28px rgba(32,36,31,0.1);transform:translateY(-3px);}
+  .book-tag{align-self:flex-start;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;background:var(--cyan);color:#fff;padding:4px 10px;border-radius:999px;font-weight:600;}
+  .book-card h4{font-size:1.05rem;margin:0;color:var(--text-dark);font-family:Fraunces,serif;}
+  .book-card .author{font-size:.85rem;color:var(--text-dark-dim);}
+  .book-card p.desc{font-size:.87rem;color:var(--text-dark-dim);flex:1;}
+  .book-card a.read{font-size:.85rem;font-weight:600;color:#1c5fc9;text-decoration:none;display:inline-flex;align-items:center;gap:5px;}
+  .book-card a.read:hover{text-decoration:underline;}
+  .book-note{margin-top:28px;font-size:.85rem;color:var(--text-dark-dim);}
+
+  /* GAMES */
+  .game-tabs{display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap;}
+  .game-tab{
+    background:var(--bg-dark-2);border:1px solid rgba(244,241,234,0.1);color:var(--text-dim);
+    padding:10px 20px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.88rem;font-family:'Inter',sans-serif;transition:all .2s;
+  }
+  .game-tab.active{background:var(--blue);color:#ffffff;border-color:var(--blue);}
+  .game-tab:hover:not(.active){border-color:rgba(244,241,234,0.25);color:#fff;}
+  .game-panel{display:none;}
+  .game-panel.active{display:block;}
+  .game-shell{
+    background:var(--bg-dark-2);border:1px solid rgba(244,241,234,0.08);
+    border-radius:24px;padding:32px;display:flex;flex-direction:column;align-items:center;gap:20px;
+  }
+  .game-status{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--text-light);}
+  .ttt-board{display:grid;grid-template-columns:repeat(3,90px);grid-template-rows:repeat(3,90px);gap:8px;}
+  .ttt-cell{
+    background:#081525;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-size:2.4rem;cursor:pointer;color:var(--blue-soft);
+    border:1px solid rgba(244,241,234,0.08);transition:background .15s;
+  }
+  .ttt-cell:hover{background:#15294a;}
+  .memory-board{display:grid;grid-template-columns:repeat(4,74px);gap:10px;}
+  .memory-card{
+    width:74px;height:74px;border-radius:10px;background:var(--cyan-deep);
+    display:flex;align-items:center;justify-content:center;font-size:1.7rem;cursor:pointer;
+    transition:all .3s;user-select:none;border:none;outline:none;
+  }
+  .memory-card.flipped, .memory-card.matched{background:#081525;}
+  .memory-card.matched{opacity:.45;cursor:default;}
+  .c4-board{display:grid;grid-template-columns:repeat(7,54px);grid-template-rows:repeat(6,54px);gap:6px;background:#081525;padding:10px;border-radius:12px;}
+  .c4-cell{width:54px;height:54px;border-radius:50%;background:#15294a;cursor:pointer;transition:background .2s;border:none;}
+  .c4-cell.p1{background:var(--blue);}
+  .c4-cell.p2{background:var(--cyan);}
+  .game-reset{
+    background:transparent;border:1px solid rgba(244,241,234,0.25);color:var(--text-light);
+    padding:9px 18px;border-radius:999px;cursor:pointer;font-size:.85rem;font-weight:600;font-family:'Inter',sans-serif;transition:border-color .2s;
+  }
+  .game-reset:hover{border-color:var(--text-light);}
+  .game-hint{font-size:.82rem;color:var(--text-dim);text-align:center;max-width:46ch;margin:0;}
+  .collab-banner{
+    background:rgba(255,106,26,0.1);border:1px solid rgba(255,106,26,0.35);
+    color:var(--text-dark-dim);font-size:.85rem;padding:14px 18px;border-radius:10px;
+    margin-bottom:24px;line-height:1.6;
+  }
+  .collab-banner strong{color:var(--orange-deep);}
+
+  /* DRAW */
+  .draw-shell{
+    background:#fff;border:1px solid rgba(15,32,51,0.08);border-radius:var(--radius);
+    padding:24px;display:flex;flex-direction:column;gap:18px;
+    box-shadow:0 20px 50px rgba(15,32,51,0.08);
+  }
+  .draw-toolbar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+  .draw-colors{display:flex;gap:8px;flex-wrap:wrap;}
+  .draw-swatch{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform .15s ease;}
+  .draw-swatch:hover{transform:scale(1.15);}
+  .draw-swatch.active{border-color:var(--text-dark);transform:scale(1.15);}
+  .draw-size-label{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--text-dark-dim);font-weight:600;}
+  .draw-actions{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap;}
+  .draw-canvas-wrap{
+    border-radius:10px;overflow:hidden;border:1px solid rgba(15,32,51,0.1);
+    background:
+      linear-gradient(45deg,#f4f4f4 25%,transparent 25%),
+      linear-gradient(-45deg,#f4f4f4 25%,transparent 25%),
+      linear-gradient(45deg,transparent 75%,#f4f4f4 75%),
+      linear-gradient(-45deg,transparent 75%,#f4f4f4 75%);
+    background-size:20px 20px;
+    background-position:0 0,0 10px,10px -10px,-10px 0px;
+  }
+  #drawCanvas{width:100%;height:75vh;min-height:480px;max-height:980px;display:block;touch-action:none;cursor:crosshair;}
+  @media (max-width:760px){#drawCanvas{height:60vh;min-height:360px;}}
+
+  /* FOOTER */
+  footer{background:#081525;padding:48px 0 32px;color:var(--text-dim);font-size:.85rem;}
+  .footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center;}
+  footer .legal{margin-top:20px;font-size:.75rem;color:#7f9ab8;line-height:1.7;}
+
+  /* Responsive typography padding */
+  @media (max-width:768px){section{padding:60px 0;}}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 30 26" fill="none" aria-hidden="true">
+        <circle cx="11" cy="13" r="10" fill="#fff" opacity="0.92"/>
+        <circle cx="19" cy="13" r="10" fill="#ffd166" style="mix-blend-mode:multiply"/>
+      </svg>
+      <span class="logo-word">Ancrage</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+      <ul class="links" id="navLinks">
+        <li><a href="#">Ancrage</a></li>
+        <li><a href="#chat">Discuter</a></li>
+        <li><a href="#communaute">Salon commun</a></li>
+        <li><a href="#jeux">Jeux</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#bibliotheque">Lectures</a></li>
+        <li><a href="#actualites">Actualités</a></li>
+        <li><a href="#dessin">Dessiner</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-canvas" id="heroCanvas"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Un espace pour souffler</span>
+    <h1>Prendre soin de sa tête, <span class="grad-text">sans avoir à en faire un sujet.</span></h1>
+    <p class="lede">Ancrage est un espace pensé pour les hommes partout au Canada : des images pour se poser, un chat anonyme pour dire ce qui pèse, des lectures gratuites, et quelques jeux pour décrocher la tête.</p>
+    <div class="cta-row">
+      <a href="#chat" class="btn btn-primary">Parler anonymement</a>
+      <a href="#galerie" class="btn btn-outline">Voir la galerie</a>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none">
+    <path fill="#eaf2fb" d="M0,32 C240,80 480,0 720,24 C960,48 1200,88 1440,40 L1440,90 L0,90 Z"></path>
+  </svg>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<section id="galerie" class="section-light">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Galerie</span>
+      <h2>50 images pour ralentir</h2>
+      <p>Un défilement lent vaut parfois mieux qu'un scroll infini. Cliquez sur une image pour l'agrandir.</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- ============ CHAT PRIVE ============ -->
+<section id="chat">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Chat privé et anonyme</span>
+      <h2>Dites ce que vous avez à dire, sans nom, sans compte</h2>
+      <p>Aucune inscription, aucune donnée conservée. Cet espace privé répond avec des messages d'écoute générés localement dans votre navigateur — ce n'est pas un service d'urgence. Pour échanger avec d'autres personnes en direct, rendez-vous dans le salon commun juste en dessous.</p>
+    </div>
+    <div class="chat-layout">
+      <div class="chat-box">
+        <div class="chat-head"><span class="live-dot"></span> Anonyme · connecté en local</div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg system">Vous discutez de façon anonyme. Rien n'est envoyé ni enregistré sur un serveur.</div>
+          <div class="msg other">Bonjour. Je suis là pour écouter. Qu'est-ce qui vous occupe l'esprit aujourd'hui ?</div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Écrivez ici, personne ne vous jugera…" maxlength="400">
+          <button id="chatSend">Envoyer</button>
+        </div>
+      </div>
+      <div class="chat-side">
+        <div class="chat-card reveal">
+          <h4>Comment ça marche</h4>
+          <p style="margin:0 0 12px 0;">Vos messages restent dans votre navigateur. Rien n'est stocké ni partagé. Fermez l'onglet et tout disparaît.</p>
+          <div class="pill-select" id="moodPills">
+            <span class="pill" data-mood="stress">Stressé</span>
+            <span class="pill" data-mood="seul">Seul</span>
+            <span class="pill" data-mood="colere">En colère</span>
+            <span class="pill" data-mood="fatigue">Épuisé</span>
+          </div>
+        </div>
+        <div class="chat-card urgent reveal">
+          <h4>Besoin d'aide tout de suite ?</h4>
+          <p style="margin:0 0 4px 0;">Si vous traversez une crise, parlez à une vraie personne formée, partout au Canada :</p>
+          <ul>
+            <li><strong style="color:var(--orange)">988</strong> — Service canadien de prévention du suicide, appel ou texto (24h/24, gratuit)</li>
+            <li><strong style="color:var(--orange)">1 833 456-4566</strong> — Service de prévention du suicide (aussi par texto au 45645, 16h-24h)</li>
+            <li><strong style="color:var(--orange)">Jeunesse, J'écoute</strong> — 1 800 668-6868 (pour les jeunes hommes)</li>
+            <li><strong style="color:var(--orange)">911</strong> — urgences médicales</li>
+            <li><a href="https://headsupguys.org/fr/" target="_blank" rel="noopener" style="color:var(--blue-soft)">HeadsUpGuys.org</a> — ressource canadienne dédiée aux hommes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SALON COMMUN ============ -->
+<section id="communaute" class="section-light">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Salon commun</span>
+      <h2>Un salon public, en direct avec les autres visiteurs</h2>
+      <p>Choisissez un pseudo et discutez en temps réel avec les autres personnes présentes sur le site — sur d'autres appareils, ailleurs au pays. Restez respectueux : ce salon est public et visible de tous.</p>
+    </div>
+    <div class="collab-banner reveal" style="display:block;">
+      <strong>Mode démonstration :</strong> ce salon fonctionne en mode local, visible uniquement dans cet onglet. Pour une synchronisation en temps réel entre appareils, une configuration Firebase serait nécessaire.
+    </div>
+    <div class="chat-layout">
+      <div class="chat-box">
+        <div class="chat-head"><span class="live-dot" id="communityDot" style="background:#e2b23c;box-shadow:0 0 0 3px rgba(226,178,60,0.28);animation:none;"></span> <span id="communityStatus">Mode démonstration · visible dans cet onglet seulement</span></div>
+        <div class="chat-messages" id="communityMessages">
+          <div class="msg system">Bienvenue dans le salon commun.</div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="communityInput" placeholder="Écrivez un message au groupe…" maxlength="300">
+          <button id="communitySend">Envoyer</button>
+        </div>
+      </div>
+      <div class="chat-side">
+        <div class="chat-card reveal">
+          <h4>Votre pseudo</h4>
+          <p style="margin:0 0 10px 0;">Visible par les autres, mais jamais lié à votre identité réelle.</p>
+          <input type="text" id="communityName" placeholder="Ex. : Renard-13" maxlength="24"
+                 style="width:100%;padding:10px 14px;border-radius:999px;border:1px solid rgba(15,32,51,0.2);font-family:'Inter',sans-serif;font-size:.88rem;outline:none;background:#fff;color:var(--text-dark);">
+        </div>
+        <div class="chat-card reveal">
+          <h4>Règles du salon</h4>
+          <p style="margin:0;">Respect obligatoire. Pas de harcèlement, pas de contenu haineux. Ce n'est pas un espace de crise — voir les ressources d'urgence dans le chat privé ci-dessus.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BIBLIOTHEQUE ============ -->
+<section id="bibliotheque" class="section-light">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Bibliothèque</span>
+      <h2>Des livres gratuits et légaux, à lire à son rythme</h2>
+      <p>Une sélection d'ouvrages du domaine public sur la philosophie, la résilience et le calme intérieur, disponibles gratuitement sur Wikisource.</p>
+    </div>
+    <div class="book-grid" id="bookGrid"></div>
+    <p class="book-note">Tous ces titres sont dans le domaine public. Chaque lien ouvre directement le texte intégral et gratuit sur Wikisource, la bibliothèque numérique libre.</p>
+  </div>
+</section>
+
+<!-- ============ ACTUALITES ============ -->
+<section id="actualites" class="section-light">
+  <div class="wrap">
+    <div class="section-head news-head reveal">
+      <div>
+        <span class="eyebrow">Actualités</span>
+        <h2>Ce qui bouge dans le sport en ce moment</h2>
+        <p>Le tout dernier résultat réel de chaque ligue (LNH, NBA, NFL, soccer, baseball), avec la date exacte affichée sur chaque carte.</p>
+      </div>
+      <div class="news-meta">
+        <span id="newsUpdated">Chargement…</span>
+        <button id="newsRefresh" class="game-reset" style="color:var(--text-dark);border-color:rgba(15,32,51,0.25);">Actualiser</button>
+      </div>
+    </div>
+    <div class="news-grid" id="newsGrid">
+      <div class="news-card news-skeleton"></div>
+      <div class="news-card news-skeleton"></div>
+      <div class="news-card news-skeleton"></div>
+    </div>
+    <p class="book-note" id="newsNote">Derniers résultats réels par ligue, avec la date du match, actualisés automatiquement toutes les 5 minutes.</p>
+  </div>
+</section>
+
+<!-- ============ JEUX ============ -->
+<section id="jeux">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Jeux</span>
+      <h2>Trois jeux de société, gratuits, sans compte</h2>
+      <p>À deux joueurs sur le même écran, ou seul contre la mémoire. Aucune installation nécessaire.</p>
+    </div>
+    <div class="game-tabs">
+      <button class="game-tab active" data-target="panel-ttt">Morpion</button>
+      <button class="game-tab" data-target="panel-memory">Mémory</button>
+      <button class="game-tab" data-target="panel-c4">Puissance 4</button>
+    </div>
+    <div class="game-panel active" id="panel-ttt">
+      <div class="game-shell reveal">
+        <div class="game-status" id="tttStatus">Au tour de X</div>
+        <div class="ttt-board" id="tttBoard"></div>
+        <button class="game-reset" id="tttReset">Recommencer</button>
+        <p class="game-hint">À deux joueurs, chacun votre tour sur le même appareil.</p>
+      </div>
+    </div>
+    <div class="game-panel" id="panel-memory">
+      <div class="game-shell reveal">
+        <div class="game-status" id="memoryStatus">Paires trouvées : 0 / 8</div>
+        <div class="memory-board" id="memoryBoard"></div>
+        <button class="game-reset" id="memoryReset">Mélanger à nouveau</button>
+        <p class="game-hint">Retrouvez les paires. Seul ou à plusieurs, le but est juste de faire une pause.</p>
+      </div>
+    </div>
+    <div class="game-panel" id="panel-c4">
+      <div class="game-shell reveal">
+        <div class="game-status" id="c4Status">Au tour du joueur bleu</div>
+        <div class="c4-board" id="c4Board"></div>
+        <button class="game-reset" id="c4Reset">Recommencer</button>
+        <p class="game-hint">Cliquez une colonne pour y laisser tomber un jeton. Alignez-en 4.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MUR CREATIF ============ -->
+<section id="dessin" class="section-light">
+  <div class="wrap wrap-wide">
+    <div class="section-head reveal">
+      <span class="eyebrow">Créer ensemble</span>
+      <h2>Le mur créatif collectif</h2>
+      <p>Une toile partagée où chacun ajoute un trait à tour de rôle — seul, ou à plusieurs autour du même écran. Aucun talent requis, juste l'envie de faire quelque chose ensemble.</p>
+    </div>
+    <div class="draw-shell reveal">
+      <div class="draw-toolbar">
+        <div class="draw-colors" id="drawColors"></div>
+        <label class="draw-size-label">Épaisseur <input type="range" id="drawSize" min="2" max="30" value="6"></label>
+        <div class="draw-actions">
+          <button class="game-reset" id="drawUndo" type="button">Annuler</button>
+          <button class="game-reset" id="drawClear" type="button">Tout effacer</button>
+          <button class="btn btn-primary" id="drawSave" type="button">Télécharger le dessin</button>
+        </div>
+      </div>
+      <div class="draw-canvas-wrap">
+        <canvas id="drawCanvas" width="2200" height="1300"></canvas>
+      </div>
+      <p class="game-hint">Ce mur est partagé en direct entre toutes les personnes qui regardent cet écran en ce moment — parfait pour un dessin de groupe.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap footer-inner">
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 30 26" fill="none" aria-hidden="true" style="width:30px;height:26px;">
+        <circle cx="11" cy="13" r="10" fill="#fff" opacity="0.92"/>
+        <circle cx="19" cy="13" r="10" fill="#ffd166" style="mix-blend-mode:multiply"/>
+      </svg>
+      <span class="logo-word">Ancrage</span>
+    </div>
+    <div>Un espace calme, pensé pour être utile, pas parfait.</div>
+  </div>
+  <div class="wrap legal">
+    Ce site est un outil de bien-être et ne remplace pas un avis médical ou un suivi psychologique.
+    En cas d'urgence, composez le 988 (service canadien de prévention du suicide) ou le 911.
+  </div>
+</footer>
+
+<script>
+/* ===================== WEBGL HERO SHADER ===================== */
+(function(){
+  const container = document.getElementById('heroCanvas');
+  if(!container) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.style.width = '100%';
+  canvas.style.height = '100%';
+  canvas.style.display = 'block';
+  container.appendChild(canvas);
+
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
+  if(!gl) {
+    container.style.background = 'radial-gradient(120% 100% at 50% -10%, #ff8a3d 0%, #e05a12 45%, #7a2b06 100%)';
+    return;
+  }
+
+  function resize(){
+    const dpr = Math.min(window.devicePixelRatio, 2);
+    canvas.width = container.offsetWidth * dpr;
+    canvas.height = container.offsetHeight * dpr;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const vs = `
+    attribute vec2 a_pos;
+    void main(){ gl_Position = vec4(a_pos, 0.0, 1.0); }
+  `;
+  const fs = `
+    precision mediump float;
+    uniform float u_time;
+    uniform vec2 u_mouse;
+    uniform vec2 u_resolution;
+
+    #define PI 3.14159265359
+    #define S smoothstep
+
+    float hash(vec2 p){
+      vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+      p3 += dot(p3, p3.yzx + 33.33);
+      return fract((p3.x + p3.y) * p3.z);
+    }
+    float vnoise(vec2 p){
+      vec2 i = floor(p), f = fract(p);
+      float a = hash(i), b = hash(i+vec2(1,0)), c = hash(i+vec2(0,1)), d = hash(i+vec2(1,1));
+      vec2 u = f*f*(3.0-2.0*f);
+      return mix(a,b,u.x) + (c-a)*u.y*(1.0-u.x) + (d-b)*u.x*u.y;
+    }
+    float fbm(vec2 p){
+      float v = 0.0, a = 0.5;
+      vec2 shift = vec2(100.0);
+      for(int i=0;i<4;i++){ v += a * vnoise(p); p = p*2.0+shift; a *= 0.5; }
+      return v;
+    }
+    float warpedField(vec2 p, float t){
+      vec2 q = vec2(fbm(p+vec2(t*0.12,0.0)), fbm(p+vec2(1.0)+vec2(0.0,t*0.09)));
+      vec2 r = vec2(fbm(p+1.0*q+vec2(t*0.15,t*0.05)), fbm(p+1.0*q+vec2(0.8)+vec2(t*0.04,t*0.13)));
+      return fbm(p+1.5*r);
+    }
+    void main(){
+      vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+      uv.x *= u_resolution.x / u_resolution.y;
+      float t = u_time * 0.25;
+      vec2 p = uv * 2.5;
+      float field = warpedField(p, t);
+      float bands = sin(field * PI * 3.5 + t * 0.4);
+      float bands01 = bands * 0.5 + 0.5;
+      float bandEffect = pow(bands01, 2.5);
+
+      vec3 darkAbyss = vec3(0.0, 0.1, 0.15);
+      vec3 tealBase = vec3(0.07, 0.72, 0.77);
+      vec3 amberWaves = vec3(1.0, 0.42, 0.1);
+      vec3 glowMist = vec3(0.1, 0.7, 0.93);
+      vec3 silverWhite = vec3(0.95, 0.98, 1.0);
+
+      vec3 col = mix(darkAbyss, tealBase, bandEffect);
+      col = mix(col, amberWaves, bandEffect * bandEffect * 0.6);
+      col = mix(col, glowMist, S(0.4, 0.9, bandEffect) * 0.5);
+      col = mix(col, silverWhite, S(0.7, 1.0, bandEffect) * 0.3);
+
+      float fineDetail = fbm(p * 4.0 + vec2(t * 0.2, t * 0.3));
+      col += fineDetail * 0.08;
+
+      vec2 mouseNorm = u_mouse / u_resolution;
+      float mouseGlow = 1.0 - S(0.0, 0.65, length(uv - mouseNorm));
+      if(mouseGlow > 0.0){
+        vec3 glowColor = mix(amberWaves, silverWhite, 0.5);
+        col += glowColor * glowColor * mouseGlow * 0.35;
+      }
+
+      float vignette = 1.0 - dot(uv - 0.5, uv - 0.5) * 0.5;
+      col *= vignette;
+
+      float grain = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233))) * 43758.5453) - 0.5) * 0.02;
+      col += grain;
+      col = max(col, vec3(0.0));
+
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+
+  function compile(type, src){
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(prog, 'a_pos');
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+
+  let mouseX = 0, mouseY = 0, smoothMX = 0, smoothMY = 0;
+  window.addEventListener('mousemove', function(e){
+    const r = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio, 2);
+    mouseX = (e.clientX - r.left) * dpr;
+    mouseY = (r.height - (e.clientY - r.top)) * dpr;
+  }, {passive:true});
+
+  function render(){
+    var t = performance.now() * 0.001;
+    smoothMX += (mouseX - smoothMX) * 0.05;
+    smoothMY += (mouseY - smoothMY) * 0.05;
+    gl.uniform1f(uTime, t);
+    gl.uniform2f(uMouse, smoothMX, smoothMY);
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+})();
+
+/* ===================== SCROLL PROGRESS ===================== */
+(function(){
+  const bar = document.getElementById('scrollProgress');
+  if(!bar) return;
+  function update(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', update, {passive:true});
+  update();
+})();
+
+/* ===================== SCROLL REVEAL ===================== */
+(function(){
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  function scan(){ document.querySelectorAll('.reveal:not(.visible)').forEach(function(el){ obs.observe(el); }); }
+  scan();
+  setTimeout(scan, 100);
+  setInterval(scan, 500);
+})();
+
+/* ===================== NAV ===================== */
+(function(){
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  if(!toggle || !links) return;
+  toggle.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  });
+  document.querySelectorAll('#navLinks a').forEach(function(a){
+    a.addEventListener('click', function(){
+      links.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+
+/* ===================== GALLERY + LIGHTBOX ===================== */
+(function(){
+  var grid = document.getElementById('galleryGrid');
+  if(!grid) return;
+  var labels = ['Forêt calme','Lever de soleil','Océan tranquille','Sentier de montagne','Brume matinale','Lac paisible','Champ ouvert','Ciel étoilé','Cascade douce','Dunes de sable','Feuillage d\'automne','Rivière lente','Prairie verte','Nuages au coucher','Sous-bois','Neige silencieuse','Falaise côtière','Reflets sur l\'eau','Vallée verdoyante','Aube sur les collines'];
+  for(var i=1;i<=50;i++){
+    var label = labels[(i-1) % labels.length];
+    var fig = document.createElement('figure');
+    var img = document.createElement('img');
+    img.loading = 'lazy';
+    img.src = 'https://picsum.photos/seed/ancrage-'+i+'/500/500';
+    img.alt = label;
+    img.className = 'kinetic-blur';
+    var cap = document.createElement('figcaption');
+    cap.textContent = label;
+    fig.appendChild(img);
+    fig.appendChild(cap);
+    (function(src, lbl, im){
+      fig.addEventListener('click', function(){ openLightbox(src, lbl); });
+    })(img.src.replace('500/500','1200/900'), label, img);
+    grid.appendChild(fig);
+
+    // Kinetic blur observer
+    (function(im){
+      var io = new IntersectionObserver(function(ents){
+        ents.forEach(function(e){ if(e.isIntersecting){ im.classList.add('in-view'); io.unobserve(im); } });
+      }, {threshold:0.1});
+      io.observe(im);
+    })(img);
+  }
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightboxImg');
+  var lbCap = document.getElementById('lightboxCaption');
+  function openLightbox(src, caption){
+    lbImg.src = src; lbCap.textContent = caption; lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  document.getElementById('lightboxClose').addEventListener('click', function(){ lb.classList.remove('open'); document.body.style.overflow = ''; });
+  lb.addEventListener('click', function(e){ if(e.target===lb){ lb.classList.remove('open'); document.body.style.overflow = ''; } });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && lb.classList.contains('open')){ lb.classList.remove('open'); document.body.style.overflow = ''; } });
+})();
+
+/* ===================== PRIVATE CHAT ===================== */
+(function(){
+  var chatMessages = document.getElementById('chatMessages');
+  var chatInput = document.getElementById('chatInput');
+  var chatSend = document.getElementById('chatSend');
+  if(!chatMessages || !chatInput || !chatSend) return;
+
+  var listeningReplies = [
+    "Merci de partager ça. Vous voulez m'en dire un peu plus ?",
+    "C'est normal de ressentir ça. Depuis combien de temps est-ce que ça dure ?",
+    "Je vous entends. Qu'est-ce qui vous aiderait, là, maintenant ?",
+    "Ça a l'air lourd à porter seul. Y a-t-il quelqu'un autour de vous à qui vous pourriez en parler aussi ?",
+    "Prenez le temps qu'il vous faut ici. Rien ne presse.",
+    "Ce que vous décrivez mérite d'être entendu, pas minimisé."
+  ];
+  var moodReplies = {
+    stress: "Le stress s'accumule souvent sans qu'on le remarque. Qu'est-ce qui vous met le plus sous pression en ce moment ?",
+    seul: "La solitude pèse plus qu'on ne le dit souvent. Vous sentez-vous isolé depuis longtemps ?",
+    colere: "La colère cache souvent autre chose en dessous — de la fatigue, de l'injustice, de la peur. Qu'est-ce qui l'a déclenchée ?",
+    fatigue: "L'épuisement, ce n'est pas juste physique. Est-ce que vous arrivez à dormir correctement ces derniers temps ?"
+  };
+
+  function addMessage(text, who){
+    var div = document.createElement('div');
+    div.className = 'msg ' + who;
+    div.textContent = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+  function sendChat(){
+    var text = chatInput.value.trim();
+    if(!text) return;
+    addMessage(text, 'me');
+    chatInput.value = '';
+    setTimeout(function(){
+      var reply = listeningReplies[Math.floor(Math.random()*listeningReplies.length)];
+      addMessage(reply, 'other');
+    }, 500 + Math.random()*500);
+  }
+  chatSend.addEventListener('click', sendChat);
+  chatInput.addEventListener('keydown', function(e){ if(e.key==='Enter') sendChat(); });
+
+  document.querySelectorAll('#moodPills .pill').forEach(function(pill){
+    pill.addEventListener('click', function(){
+      document.querySelectorAll('#moodPills .pill').forEach(function(p){ p.classList.remove('active'); });
+      pill.classList.add('active');
+      var mood = pill.getAttribute('data-mood');
+      addMessage('Humeur partagée : ' + pill.textContent, 'me');
+      setTimeout(function(){ addMessage(moodReplies[mood], 'other'); }, 500);
+    });
+  });
+})();
+
+/* ===================== COMMUNITY CHAT ===================== */
+(function(){
+  var cm = document.getElementById('communityMessages');
+  var ci = document.getElementById('communityInput');
+  var cs = document.getElementById('communitySend');
+  var cn = document.getElementById('communityName');
+  if(!cm || !ci || !cs || !cn) return;
+
+  var adjectifs = ['Calme','Solide','Discret','Tranquille','Vaillant','Stoïque','Ancré','Posé'];
+  var noms = ['Renard','Chêne','Faucon','Granit','Sentier','Phare','Nordet','Cèdre'];
+  function randomPseudo(){
+    return adjectifs[Math.floor(Math.random()*adjectifs.length)] + '-' + noms[Math.floor(Math.random()*noms.length)] + Math.floor(Math.random()*90+10);
+  }
+  cn.value = randomPseudo();
+
+  function addCommMsg(name, text, isMine){
+    var div = document.createElement('div');
+    div.className = 'msg ' + (isMine ? 'me' : 'other');
+    if(name){
+      var strong = document.createElement('strong');
+      strong.textContent = name + ' : ';
+      div.appendChild(strong);
+    }
+    div.appendChild(document.createTextNode(text));
+    cm.appendChild(div);
+    cm.scrollTop = cm.scrollHeight;
+  }
+  function sendComm(){
+    var text = ci.value.trim();
+    if(!text) return;
+    var name = (cn.value.trim() || 'Anonyme').slice(0,24);
+    addCommMsg(name, text, true);
+    ci.value = '';
+  }
+  cs.addEventListener('click', sendComm);
+  ci.addEventListener('keydown', function(e){ if(e.key==='Enter') sendComm(); });
+})();
+
+/* ===================== BOOKS ===================== */
+(function(){
+  var books = [
+    {t:"Pensées pour moi-même", a:"Marc Aurèle", tag:"Philosophie", d:"Les réflexions stoïciennes d'un empereur sur le contrôle de soi et l'acceptation.", u:"https://fr.wikisource.org/wiki/Pens%C3%A9es_de_Marc-Aur%C3%A8le_(Couat)/Texte_entier"},
+    {t:"Lettres à Lucilius", a:"Sénèque", tag:"Stoïcisme", d:"Correspondance sur la maîtrise des émotions et la sérénité face à l'adversité.", u:"https://fr.wikisource.org/wiki/Lettres_%C3%A0_Lucilius"},
+    {t:"Manuel d'Épictète", a:"Épictète", tag:"Philosophie", d:"Un guide court et direct sur ce qui dépend de nous et ce qui n'en dépend pas.", u:"https://fr.wikisource.org/wiki/Manuel_d%E2%80%99%C3%89pict%C3%A8te_(trad._Guyau)/Texte_entier"},
+    {t:"De la brièveté de la vie", a:"Sénèque", tag:"Stoïcisme", d:"Un essai sur la manière dont on gaspille ou on habite vraiment son temps.", u:"https://fr.wikisource.org/wiki/De_la_bri%C3%A8vet%C3%A9_de_la_vie"},
+    {t:"L'Art d'avoir toujours raison", a:"Arthur Schopenhauer", tag:"Philosophie", d:"Un texte sur les mécanismes de la dispute, utile pour prendre du recul.", u:"https://fr.wikisource.org/wiki/L%E2%80%99Art_d%E2%80%99avoir_toujours_raison"},
+    {t:"Le Portrait de Dorian Gray", a:"Oscar Wilde", tag:"Roman", d:"Un roman sur l'image de soi, la vanité et les conséquences de nos choix.", u:"https://fr.wikisource.org/wiki/Le_Portrait_de_Dorian_Gray"},
+    {t:"Ainsi parlait Zarathoustra", a:"Friedrich Nietzsche", tag:"Philosophie", d:"Une œuvre dense sur la volonté, le dépassement de soi et le sens.", u:"https://fr.wikisource.org/wiki/Ainsi_parlait_Zarathoustra"},
+    {t:"Maximes", a:"La Rochefoucauld", tag:"Réflexions", d:"De courtes maximes lucides, parfois dures, sur l'amour-propre et la nature humaine.", u:"https://fr.wikisource.org/wiki/Maximes"}
+  ];
+  var bg = document.getElementById('bookGrid');
+  if(!bg) return;
+  books.forEach(function(b){
+    var card = document.createElement('div');
+    card.className = 'book-card reveal';
+    card.innerHTML = '<span class="book-tag">'+b.tag+'</span><h4>'+b.t+'</h4><div class="author">'+b.a+'</div><p class="desc">'+b.d+'</p><a class="read" href="'+b.u+'" target="_blank" rel="noopener">Lire gratuitement →</a>';
+    bg.appendChild(card);
+    // Tilt effect
+    card.addEventListener('mousemove', function(e){
+      var r = card.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      var rotX = ((y - r.height/2)/(r.height/2))*-6;
+      var rotY = ((x - r.width/2)/(r.width/2))*6;
+      card.style.transform = 'perspective(700px) rotateX('+rotX+'deg) rotateY('+rotY+'deg) translateY(-4px)';
+    });
+    card.addEventListener('mouseleave', function(){ card.style.transform = ''; });
+  });
+})();
+
+/* ===================== NEWS ===================== */
+(function(){
+  var newsGrid = document.getElementById('newsGrid');
+  var newsUpdated = document.getElementById('newsUpdated');
+  var newsRefresh = document.getElementById('newsRefresh');
+  if(!newsGrid || !newsUpdated || !newsRefresh) return;
+
+  var RECENT_LEAGUES = [{id:4380, tag:'Hockey'},{id:4387, tag:'Basketball'},{id:4391, tag:'Football'},{id:4328, tag:'Soccer'},{id:4424, tag:'Baseball'}];
+  var fallbackNews = [
+    {title:"Ligue nationale de hockey : la course aux séries s'intensifie", tag:"Hockey", link:"#actualites", img:"https://picsum.photos/seed/news-hockey-1/900/700", sub:"Aperçu de démonstration"},
+    {title:"Basketball : un retour en forme remarqué en fin de saison", tag:"Basketball", link:"#actualites", img:"https://picsum.photos/seed/news-hoops-2/700/700", sub:"Aperçu de démonstration"},
+    {title:"Soccer : un but spectaculaire fait le tour des réseaux", tag:"Soccer", link:"#actualites", img:"https://picsum.photos/seed/news-soccer-3/700/700", sub:"Aperçu de démonstration"},
+    {title:"Course : un nouveau record tombe ce week-end", tag:"Athlétisme", link:"#actualites", img:"https://picsum.photos/seed/news-run-4/700/700", sub:"Aperçu de démonstration"},
+    {title:"Football : les échanges de la semaine analysés", tag:"Football", link:"#actualites", img:"https://picsum.photos/seed/news-football-5/700/700", sub:"Aperçu de démonstration"},
+    {title:"Tennis : une remontée improbable en trois sets", tag:"Tennis", link:"#actualites", img:"https://picsum.photos/seed/news-tennis-6/700/700", sub:"Aperçu de démonstration"}
+  ];
+
+  function renderNews(items){
+    newsGrid.innerHTML = '';
+    items.slice(0,6).forEach(function(item){
+      var a = document.createElement('a');
+      a.className = 'news-card';
+      a.href = item.link || '#';
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.innerHTML = '<img src="'+item.img+'" alt="" loading="lazy"><div class="news-card-body"><span class="news-tag">'+item.tag+'</span><h4>'+item.title+'</h4><span class="news-sub">'+ (item.sub || '') +'</span></div>';
+      newsGrid.appendChild(a);
+    });
+  }
+
+  async function loadNews(){
+    newsUpdated.textContent = 'Actualisation…';
+    try{
+      var results = await Promise.all(RECENT_LEAGUES.map(function(lg){
+        return fetch('https://www.thesportsdb.com/api/v1/json/3/eventspastleague.php?id='+lg.id)
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(data){
+            if(!data || !data.events || !data.events.length) return null;
+            var ev = data.events[0];
+            var img = ev.strThumb || ev.strBanner || ev.strFanart || ev.strFanart2;
+            if(!img) return null;
+            var hasScore = ev.intHomeScore!=null && ev.intAwayScore!=null;
+            return {title: hasScore ? ev.strHomeTeam+' '+ev.intHomeScore+' - '+ev.intAwayScore+' '+ev.strAwayTeam : ev.strHomeTeam+' vs '+ev.strAwayTeam, tag: lg.tag, link: 'https://www.thesportsdb.com/event/'+ev.idEvent, img: img, sub: (ev.dateEvent||'')+(ev.strLeague?' · '+ev.strLeague:'')};
+          }).catch(function(){ return null; });
+      }));
+      var valid = results.filter(Boolean);
+      if(valid.length >= 3){
+        renderNews(valid);
+        var now = new Date();
+        newsUpdated.textContent = 'Mis à jour à ' + now.toLocaleTimeString('fr-CA', {hour:'2-digit', minute:'2-digit'});
+        return;
+      }
+    }catch(err){ console.warn('News fetch error:', err); }
+    renderNews(fallbackNews);
+    newsUpdated.textContent = 'Contenu de démonstration';
+  }
+
+  newsRefresh.addEventListener('click', loadNews);
+  loadNews();
+  setInterval(loadNews, 5*60*1000);
+})();
+
+/* ===================== GAME TABS ===================== */
+(function(){
+  document.querySelectorAll('.game-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.game-tab').forEach(function(t){ t.classList.remove('active'); });
+      document.querySelectorAll('.game-panel').forEach(function(p){ p.classList.remove('active'); });
+      tab.classList.add('active');
+      document.getElementById(tab.getAttribute('data-target')).classList.add('active');
+    });
+  });
+})();
+
+/* ===================== TIC TAC TOE ===================== */
+(function(){
+  var boardEl = document.getElementById('tttBoard');
+  var statusEl = document.getElementById('tttStatus');
+  var resetEl = document.getElementById('tttReset');
+  if(!boardEl || !statusEl || !resetEl) return;
+
+  var board, turn, over;
+  var wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+  function init(){
+    board = Array(9).fill(null);
+    turn = 'X'; over = false;
+    statusEl.textContent = 'Au tour de X';
+    boardEl.innerHTML = '';
+    board.forEach(function(_, i){
+      var cell = document.createElement('div');
+      cell.className = 'ttt-cell';
+      cell.addEventListener('click', function(){ play(i, cell); });
+      boardEl.appendChild(cell);
+    });
+  }
+  function play(i, cell){
+    if(over || board[i]) return;
+    board[i] = turn;
+    cell.textContent = turn;
+    var win = wins.find(function(line){ return line.every(function(idx){ return board[idx] === turn; }); });
+    if(win){ statusEl.textContent = turn + ' a gagné !'; over = true; return; }
+    if(board.every(function(c){ return c; })){ statusEl.textContent = 'Match nul'; over = true; return; }
+    turn = turn === 'X' ? 'O' : 'X';
+    statusEl.textContent = 'Au tour de ' + turn;
+  }
+  resetEl.addEventListener('click', init);
+  init();
+})();
+
+/* ===================== MEMORY ===================== */
+(function(){
+  var boardEl = document.getElementById('memoryBoard');
+  var statusEl = document.getElementById('memoryStatus');
+  var resetEl = document.getElementById('memoryReset');
+  if(!boardEl || !statusEl || !resetEl) return;
+
+  var icons = ['🌲','🌊','🌙','🍂','🌸','🪵','🕊️','⛰️'];
+  var cards, flipped, matched, locked;
+
+  function init(){
+    var pairs = icons.concat(icons);
+    for(var i=pairs.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=pairs[i]; pairs[i]=pairs[j]; pairs[j]=t; }
+    cards = pairs; flipped = []; matched = new Set(); locked = false;
+    statusEl.textContent = 'Paires trouvées : 0 / 8';
+    boardEl.innerHTML = '';
+    cards.forEach(function(icon, i){
+      var card = document.createElement('button');
+      card.className = 'memory-card';
+      card.addEventListener('click', function(){ flip(i, card); });
+      boardEl.appendChild(card);
+    });
+  }
+  function flip(i, el){
+    if(locked || matched.has(i) || flipped.some(function(f){ return f===i; })) return;
+    el.textContent = cards[i];
+    el.classList.add('flipped');
+    flipped.push(i);
+    if(flipped.length === 2){
+      locked = true;
+      var a = flipped[0], b = flipped[1];
+      if(cards[a] === cards[b]){
+        matched.add(a); matched.add(b);
+        boardEl.children[a].classList.add('matched');
+        boardEl.children[b].classList.add('matched');
+        statusEl.textContent = 'Paires trouvées : ' + (matched.size/2) + ' / 8';
+        flipped = []; locked = false;
+        if(matched.size === cards.length) statusEl.textContent = 'Bravo, toutes les paires sont trouvées !';
+      }else{
+        setTimeout(function(){
+          boardEl.children[a].textContent = ''; boardEl.children[a].classList.remove('flipped');
+          boardEl.children[b].textContent = ''; boardEl.children[b].classList.remove('flipped');
+          flipped = []; locked = false;
+        }, 700);
+      }
+    }
+  }
+  resetEl.addEventListener('click', init);
+  init();
+})();
+
+/* ===================== CONNECT 4 ===================== */
+(function(){
+  var boardEl = document.getElementById('c4Board');
+  var statusEl = document.getElementById('c4Status');
+  var resetEl = document.getElementById('c4Reset');
+  if(!boardEl || !statusEl || !resetEl) return;
+
+  var COLS=7, ROWS=6;
+  var grid, turn, over, cells;
+
+  function init(){
+    grid = Array.from({length:ROWS}, function(){ return Array(COLS).fill(null); });
+    turn = 1; over = false;
+    statusEl.textContent = 'Au tour du joueur bleu';
+    boardEl.innerHTML = '';
+    cells = [];
+    for(var r=0;r<ROWS;r++){
+      var row = [];
+      for(var c=0;c<COLS;c++){
+        var cell = document.createElement('button');
+        cell.className = 'c4-cell';
+        (function(cc){ cell.addEventListener('click', function(){ play(cc); }); })(c);
+        boardEl.appendChild(cell);
+        row.push(cell);
+      }
+      cells.push(row);
+    }
+  }
+  function checkWin(row, col){
+    var player = grid[row][col];
+    if(!player) return false;
+    var dirs = [[0,1],[1,0],[1,1],[1,-1]];
+    return dirs.some(function(d){
+      var dr=d[0], dc=d[1], count=1;
+      [1,-1].forEach(function(sign){
+        var rr=row+dr*sign, cc=col+dc*sign;
+        while(rr>=0 && rr<ROWS && cc>=0 && cc<COLS && grid[rr][cc]===player){ count++; rr+=dr*sign; cc+=dc*sign; }
+      });
+      return count>=4;
+    });
+  }
+  function play(col){
+    if(over) return;
+    var row = -1;
+    for(var r=ROWS-1;r>=0;r--){ if(!grid[r][col]){ row = r; break; } }
+    if(row === -1) return;
+    grid[row][col] = turn;
+    cells[row][col].classList.add(turn===1 ? 'p1' : 'p2');
+    if(checkWin(row, col)){ statusEl.textContent = (turn===1?'Le joueur bleu':'Le joueur cyan') + ' a gagné !'; over = true; return; }
+    if(grid.every(function(rw){ return rw.every(function(c){ return c; }); })){ statusEl.textContent = 'Match nul'; over = true; return; }
+    turn = turn === 1 ? 2 : 1;
+    statusEl.textContent = 'Au tour du joueur ' + (turn===1?'bleu':'cyan');
+  }
+  resetEl.addEventListener('click', init);
+  init();
+})();
+
+/* ===================== DRAWING CANVAS ===================== */
+(function(){
+  var canvas = document.getElementById('drawCanvas');
+  if(!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var colorsEl = document.getElementById('drawColors');
+  var sizeInput = document.getElementById('drawSize');
+  var palette = ['#0f2033','#2f7dee','#12b7c4','#ff6a1a','#ffd166','#e63976','#2ecc71','#ffffff'];
+  var currentColor = palette[0];
+  var currentSize = 6;
+  var strokes = [];
+  var currentStroke = null;
+  var drawing = false;
+
+  // White background
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Color swatches
+  palette.forEach(function(color, i){
+    var swatch = document.createElement('div');
+    swatch.className = 'draw-swatch' + (i===0 ? ' active' : '');
+    swatch.style.background = color;
+    if(color === '#ffffff') swatch.style.boxShadow = 'inset 0 0 0 1px rgba(15,32,51,0.2)';
+    swatch.addEventListener('click', function(){
+      currentColor = color;
+      document.querySelectorAll('.draw-swatch').forEach(function(s){ s.classList.remove('active'); });
+      swatch.classList.add('active');
+    });
+    colorsEl.appendChild(swatch);
+  });
+  sizeInput.addEventListener('input', function(){ currentSize = parseInt(sizeInput.value); });
+
+  function getPos(e){
+    var r = canvas.getBoundingClientRect();
+    var sx = canvas.width / r.width;
+    var sy = canvas.height / r.height;
+    return { x: (e.clientX - r.left) * sx, y: (e.clientY - r.top) * sy };
+  }
+
+  function redraw(){
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    var all = strokes.slice();
+    if(currentStroke) all.push(currentStroke);
+    all.forEach(function(stroke){
+      if(!stroke.points || stroke.points.length === 0) return;
+      if(stroke.points.length < 2){
+        ctx.beginPath();
+        ctx.fillStyle = stroke.color;
+        ctx.arc(stroke.points[0].x, stroke.points[0].y, stroke.size/2, 0, Math.PI*2);
+        ctx.fill();
+        return;
+      }
+      // Glow pass
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.beginPath();
+      ctx.strokeStyle = stroke.color;
+      ctx.lineWidth = stroke.size;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.shadowBlur = 15;
+      ctx.shadowColor = stroke.color;
+      stroke.points.forEach(function(pt, i){ if(i===0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+      ctx.stroke();
+      ctx.restore();
+      // Main pass
+      ctx.beginPath();
+      ctx.strokeStyle = stroke.color;
+      ctx.lineWidth = stroke.size;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      stroke.points.forEach(function(pt, i){ if(i===0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+      ctx.stroke();
+    });
+  }
+
+  canvas.addEventListener('pointerdown', function(e){
+    drawing = true;
+    canvas.setPointerCapture(e.pointerId);
+    var pos = getPos(e);
+    currentStroke = { color: currentColor, size: currentSize, points: [pos], id: 'l'+Math.random().toString(36).slice(2)+Date.now() };
+    strokes.push(currentStroke);
+    redraw();
+  });
+  canvas.addEventListener('pointermove', function(e){
+    if(!drawing || !currentStroke) return;
+    var pos = getPos(e);
+    currentStroke.points.push(pos);
+    redraw();
+  });
+  function endStroke(){
+    drawing = false;
+    currentStroke = null;
+  }
+  canvas.addEventListener('pointerup', endStroke);
+  canvas.addEventListener('pointercancel', endStroke);
+  canvas.addEventListener('pointerleave', endStroke);
+
+  document.getElementById('drawUndo').addEventListener('click', function(){
+    strokes.pop();
+    redraw();
+  });
+  document.getElementById('drawClear').addEventListener('click', function(){
+    if(!confirm('Effacer votre dessin ?')) return;
+    strokes = [];
+    currentStroke = null;
+    redraw();
+  });
+  document.getElementById('drawSave').addEventListener('click', function(){
+    var link = document.createElement('a');
+    link.download = 'mur-creatif-ancrage.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+})();
+</script>
+</body>
+</html>
